@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Bisnis Saya — Dasbor Demo</title>
+<style>
+:root{--nav:#172338;--nav2:#22324d;--accent:#f4c900;--bg:#f4f6fa;--text:#182235;--muted:#718096;--line:#e6eaf0;--green:#12845b;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.layout{min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+.sidebar{background:var(--nav);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:750;padding:4px 8px 18px;border-bottom:1px solid #344158}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--accent);color:#172338;display:grid;place-items:center;font-weight:900}
+.nav-label{font-size:10px;color:#91a0b8;letter-spacing:1.2px;padding:8px 10px 2px}
+nav{display:grid;gap:5px}.nav-btn{border:0;background:transparent;color:#c7d1e0;text-align:left;padding:12px 11px;border-radius:9px;font-size:13px;cursor:pointer;display:flex;gap:11px;align-items:center}
+.nav-btn:hover,.nav-btn.active{background:#2e80e9;color:#fff}.nav-btn .ico{width:20px;text-align:center;font-size:16px}
+.sidebar-note{margin-top:auto;background:#22324d;padding:12px;border-radius:10px;color:#b9c5d6;font-size:11px;line-height:1.5}
+.main{min-width:0}.topbar{height:66px;background:var(--accent);display:flex;align-items:center;justify-content:space-between;padding:0 28px;box-shadow:0 2px 7px #00000012}
+.topbar strong{font-size:15px}.top-actions{display:flex;align-items:center;gap:15px;font-size:13px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700}
+.content{padding:28px;max-width:1400px;margin:auto}.notice{background:#fff8d8;border:1px solid #f0df8a;border-radius:10px;padding:12px 15px;color:#665400;font-size:12px;line-height:1.5;margin-bottom:22px}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.page-head h1{font-size:24px;margin:0 0 6px}.page-head p{margin:0;color:var(--muted);font-size:13px}
+.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--nav);color:white;font-weight:650;cursor:pointer}.btn.secondary{background:#fff;color:var(--text);border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 2px 7px #14213d06}
+.metric-label{color:var(--muted);font-size:12px}.metric{font-size:25px;font-weight:750;margin:9px 0 4px}.metric-foot{font-size:11px;color:var(--muted)}
+.panel{margin-bottom:18px}.panel h2{font-size:15px;margin:0 0 14px}.panel p.help{font-size:12px;color:var(--muted);margin:-5px 0 14px}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;min-width:580px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{color:#65738a;font-size:10px;letter-spacing:.6px;background:#fafbfd}
+.status{display:inline-block;border-radius:20px;padding:5px 9px;font-size:10px;background:#eef2f7;color:#536176}.status.ok{background:#e5f5ee;color:#13744f}.status.pending{background:#fff4d7;color:#8b6500}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;font-size:11px;color:#58667c;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #dce2eb;border-radius:8px;font:inherit;font-size:12px;background:#fff}.field textarea{min-height:80px;resize:vertical}
+.actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{padding:12px;gap:10px}.brand{padding-bottom:10px}.nav-label,.sidebar-note{display:none}nav{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-btn{font-size:11px;padding:9px}.content{padding:18px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.topbar{padding:0 15px}.content{padding:13px}.cards{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px}.metric{font-size:20px}.form-grid{grid-template-columns:1fr}.page-head h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">MB</div><span>Admin Bisnis Saya</span></div>
+  <div class="nav-label">MENU UTAMA</div>
+  <nav id="navigation">
+    <button class="nav-btn active" data-page="overview"><span class="ico">▦</span> Ringkasan Dasbor</button>
+    <button class="nav-btn" data-page="credit-percent"><span class="ico">％</span> Pemberitahuan Persentase Kredit</button>
+    <button class="nav-btn" data-page="credit-point"><span class="ico">★</span> Pemberitahuan Poin Kredit</button>
+    <button class="nav-btn" data-page="bank-info"><span class="ico">▣</span> Informasi Bank</button>
+    <button class="nav-btn" data-page="bank-notice"><span class="ico">⚑</span> Pemberitahuan Bank</button>
+    <button class="nav-btn" data-page="finance"><span class="ico">▤</span> Manajemen Keuangan</button>
+    <button class="nav-btn" data-page="tax"><span class="ico">▧</span> Sertifikat Pajak</button>
+    <button class="nav-btn" data-page="vip"><span class="ico">♛</span> VIP</button>
+    <button class="nav-btn" data-page="withdraw"><span class="ico">⇄</span> Riwayat Penarikan</button>
+    <button class="nav-btn" data-page="settings"><span class="ico">⚙</span> Pengaturan Admin</button>
+  </nav>
+  <div class="sidebar-note">Hanya antarmuka demo. Tidak ada pembayaran nyata, transfer bank, pelaporan pajak, atau verifikasi akun yang dilakukan.</div>
+</aside>
+<main class="main">
+<header class="topbar"><strong id="top-title">Ringkasan Dasbor</strong><div class="top-actions"><span>Ruang kerja demo</span><div class="avatar">A</div></div></header>
+<div class="content">
+  <div class="notice"><strong>MODE DEMO:</strong> Ini adalah contoh dasbor admin dengan data fiktif. Jangan masukkan detail bank, kata sandi, OTP, dokumen identitas, atau informasi pembayaran yang sebenarnya.</div>
+  <section id="overview" class="page">
+    <div class="page-head"><div><h1>Ringkasan Dasbor</h1><p>Ringkasan ruang kerja bisnis Anda</p></div><button class="btn" onclick="alert('Hanya demo: connect your authorized backend to enable this action.')">＋ Tambah data</button></div>
+    <div class="cards">
+      <div class="card"><div class="metric-label">Pemberitahuan kredit</div><div class="metric">08</div><div class="metric-foot">Data contoh</div></div>
+      <div class="card"><div class="metric-label">Pemberitahuan bank</div><div class="metric">03</div><div class="metric-foot">Data contoh</div></div>
+      <div class="card"><div class="metric-label">Permintaan tertunda</div><div class="metric">02</div><div class="metric-foot">Hanya status demo</div></div>
+      <div class="card"><div class="metric-label">Anggota VIP</div><div class="metric">12</div><div class="metric-foot">Jumlah contoh fiktif</div></div>
+    </div>
+    <div class="panel"><h2>Aktivitas terbaru</h2><div class="table-wrap"><table><thead><tr><th>TANGGAL</th><th>AKTIVITAS</th><th>REFERENSI</th><th>STATUS</th></tr></thead><tbody><tr><td>2026-12-01</td><td>Poin kredit diperbarui</td><td>DEMO-1001</td><td><span class="status ok">Selesai</span></td></tr><tr><td>2026-12-02</td><td>Pemberitahuan bank dibuat</td><td>DEMO-1002</td><td><span class="status pending">Perlu ditinjau</span></td></tr><tr><td>2026-12-03</td><td>Draf dokumen pajak</td><td>DEMO-1003</td><td><span class="status">Draf</span></td></tr></tbody></table></div></div>
+  </section>
+  <section id="credit-percent" class="page hidden"><div class="page-head"><div><h1>Pemberitahuan Persentase Kredit</h1><p>Buat dan tinjau pemberitahuan informasi tentang persentase kredit.</p></div></div><div class="panel"><h2>Pemberitahuan baru</h2><div class="form-grid"><div class="field"><label>Judul pemberitahuan</label><input placeholder="mis. Pembaruan persentase bulanan"></div><div class="field"><label>Persentase</label><input type="number" min="0" max="100" placeholder="0–100"></div><div class="field"><label>Tanggal berlaku</label><input type="date"></div><div class="field"><label>Status</label><select><option>Draf</option><option>Dipublikasikan</option></select></div></div><div class="actions"><button class="btn" onclick="demoSave()">Simpan pemberitahuan demo</button></div></div></section>
+  <section id="credit-point" class="page hidden"><div class="page-head"><div><h1>Pemberitahuan Poin Kredit</h1><p>Kelola pemberitahuan informasi tentang poin.</p></div></div><div class="panel"><h2>Pemberitahuan poin</h2><div class="form-grid"><div class="field"><label>Judul pemberitahuan</label><input placeholder="Masukkan judul"></div><div class="field"><label>Poin</label><input type="number" placeholder="Masukkan jumlah poin"></div><div class="field"><label>Tanggal publikasi</label><input type="date"></div><div class="field"><label>Status</label><select><option>Draf</option><option>Dipublikasikan</option></select></div></div><div class="actions"><button class="btn" onclick="demoSave()">Simpan pemberitahuan demo</button></div></div></section>
+  <section id="bank-info" class="page hidden"><div class="page-head"><div><h1>Informasi Bank</h1><p>Simpan informasi direktori bank yang tidak sensitif untuk administrasi yang berwenang.</p></div></div><div class="notice">Hanya prototipe: jangan masukkan nomor rekening, detail kartu, PIN, kata sandi, atau OTP di sini.</div><div class="panel"><h2>Entri direktori bank</h2><div class="form-grid"><div class="field"><label>Nama bank</label><input placeholder="Nama bank"></div><div class="field"><label>Cabang / lokasi</label><input placeholder="Cabang atau kota"></div><div class="field"><label>Kontak dukungan resmi</label><input placeholder="Kontak resmi"></div><div class="field"><label>Label referensi</label><input placeholder="Referensi internal"></div></div><div class="actions"><button class="btn" onclick="demoSave()">Simpan entri demo</button></div></div></section>
+  <section id="bank-notice" class="page hidden"><div class="page-head"><div><h1>Pemberitahuan Bank</h1><p>Publikasikan pemberitahuan layanan dan pemeliharaan secara transparan.</p></div></div><div class="panel"><h2>Buat pemberitahuan bank</h2><div class="form-grid"><div class="field"><label>Title</label><input placeholder="Judul pemberitahuan"></div><div class="field"><label>Kategori</label><select><option>Umum</option><option>Pemeliharaan</option><option>Pembaruan layanan</option></select></div><div class="field"><label>Tanggal publikasi</label><input type="date"></div><div class="field"><label>Visibilitas</label><select><option>Draf</option><option>Publik</option></select></div></div><div class="field" style="margin-top:14px"><label>Pesan</label><textarea placeholder="Tulis pemberitahuan yang jelas"></textarea></div><div class="actions"><button class="btn" onclick="demoSave()">Simpan pemberitahuan demo</button></div></div></section>
+  <section id="finance" class="page hidden"><div class="page-head"><div><h1>Manajemen Keuangan</h1><p>Catat transaksi pembukuan internal; demo ini tidak memindahkan uang.</p></div></div><div class="cards"><div class="card"><div class="metric-label">Catatan pemasukan</div><div class="metric">Rp 0</div><div class="metric-foot">Hubungkan data pembukuan yang telah diverifikasi</div></div><div class="card"><div class="metric-label">Catatan pengeluaran</div><div class="metric">Rp 0</div><div class="metric-foot">Tidak ada transaksi nyata</div></div></div><div class="panel"><h2>Entri pembukuan</h2><div class="form-grid"><div class="field"><label>Jenis entri</label><select><option>Pemasukan</option><option>Pengeluaran</option></select></div><div class="field"><label>Jumlah (IDR)</label><input type="number" min="0" placeholder="0"></div><div class="field"><label>Date</label><input type="date"></div><div class="field"><label>Reference</label><input placeholder="Referensi kuitansi / faktur"></div></div><div class="actions"><button class="btn" onclick="demoSave()">Simpan entri demo</button></div></div></section>
+  <section id="tax" class="page hidden"><div class="page-head"><div><h1>Sertifikat Pajak</h1><p>Pantau status dokumen pajak. Pelaporan resmi harus dilakukan kepada otoritas pajak terkait.</p></div></div><div class="panel"><h2>Daftar dokumen</h2><div class="table-wrap"><table><thead><tr><th>DOKUMEN</th><th>PERIODE</th><th>REFERENSI</th><th>STATUS</th></tr></thead><tbody><tr><td>Dokumen pajak tahunan</td><td>2026</td><td>DEMO-TAX-01</td><td><span class="status">Belum dilaporkan — demo</span></td></tr></tbody></table></div></div></section>
+  <section id="vip" class="page hidden"><div class="page-head"><div><h1>VIP</h1><p>Kelola tingkatan keanggotaan dan manfaatnya secara transparan.</p></div></div><div class="panel"><h2>Paket keanggotaan</h2><div class="form-grid"><div class="field"><label>Nama paket</label><input placeholder="mis. Emas"></div><div class="field"><label>Tingkatan</label><select><option>Standar</option><option>Perak</option><option>Emas</option><option>Platinum</option></select></div><div class="field"><label>Deskripsi manfaat</label><input placeholder="Jelaskan manfaat yang sebenarnya"></div><div class="field"><label>Masa berlaku</label><input type="date"></div></div><div class="actions"><button class="btn" onclick="demoSave()">Simpan paket demo</button></div></div></section>
+  <section id="withdraw" class="page hidden"><div class="page-head"><div><h1>Riwayat Penarikan</h1><p>Tampilkan catatan pencairan yang sah secara transparan. Penarikan dana tidak dapat dilakukan dari prototipe ini.</p></div></div><div class="notice">Jangan pernah meminta “biaya verifikasi”, pembayaran persentase, atau uang deposit di muka untuk mencairkan dana. Gunakan penyedia pembayaran yang diawasi regulator dan kebijakan yang terdokumentasi dengan jelas.</div><div class="panel"><h2>Contoh riwayat penarikan</h2><div class="table-wrap"><table><thead><tr><th>TANGGAL</th><th>REFERENSI</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody><tr><td>—</td><td>Tidak ada catatan nyata</td><td>—</td><td><span class="status">Hanya demo</span></td></tr></tbody></table></div></div></section>
+  <section id="settings" class="page hidden"><div class="page-head"><div><h1>Pengaturan Admin</h1><p>Preferensi dasar ruang kerja. Autentikasi dan peran pengguna yang sebenarnya harus diterapkan pada backend yang aman.</p></div></div><div class="panel"><h2>Profil ruang kerja</h2><div class="form-grid"><div class="field"><label>Nama bisnis</label><input placeholder="Nama bisnis Anda"></div><div class="field"><label>Email dukungan</label><input type="email" placeholder="support@example.com"></div><div class="field"><label>Bahasa dasbor</label><select><option>Bahasa Inggris</option><option>Bahasa Indonesia</option><option>မြန်မာ</option></select></div><div class="field"><label>Zona waktu</label><select><option>Asia/Jakarta</option><option>Asia/Bangkok</option></select></div></div><div class="actions"><button class="btn" onclick="demoSave()">Simpan pengaturan demo</button></div></div><div class="panel"><h2>Persyaratan keamanan sebelum peluncuran</h2><p class="help">Gunakan akun administrator individual, autentikasi multifaktor, peran dengan hak akses minimum, validasi di sisi server, log audit, dan penyimpanan rahasia yang aman. Jangan pernah menampilkan kunci service-role database dalam kode browser.</p></div></section>
+</div>
+</main>
+</div>
+<script>
+const labels={overview:"Ringkasan Dasbor","credit-percent":"Pemberitahuan Persentase Kredit","credit-point":"Pemberitahuan Poin Kredit","bank-info":"Informasi Bank","bank-notice":"Pemberitahuan Bank",finance:"Manajemen Keuangan",tax:"Sertifikat Pajak",vip:"VIP",withdraw:"Riwayat Penarikan",settings:"Pengaturan Admin"};
+document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));document.getElementById(btn.dataset.page).classList.remove("hidden");document.getElementById("top-title").textContent=labels[btn.dataset.page];window.scrollTo(0,0)}));
+function demoSave(){alert("Tersimpan hanya dalam demo visual ini. Tidak ada informasi yang dikirim ke server atau database.");}
+</script>
+</body>
+</html>
