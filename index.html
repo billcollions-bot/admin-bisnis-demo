@@ -82,6 +82,17 @@ nav{display:grid;gap:5px}.nav-btn{border:0;background:transparent;color:#c7d1e0;
 const labels={overview:"Ringkasan Dasbor","credit-percent":"Pemberitahuan Persentase Kredit","credit-point":"Pemberitahuan Poin Kredit","bank-info":"Informasi Bank","bank-notice":"Pemberitahuan Bank",finance:"Manajemen Keuangan",tax:"Sertifikat Pajak",vip:"VIP",withdraw:"Riwayat Penarikan",settings:"Pengaturan Admin"};
 document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));document.getElementById(btn.dataset.page).classList.remove("hidden");document.getElementById("top-title").textContent=labels[btn.dataset.page];window.scrollTo(0,0)}));
 function demoSave(){alert("Tersimpan hanya dalam demo visual ini. Tidak ada informasi yang dikirim ke server atau database.");}
+</script
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://zzmqqcdlyesstulgqxm.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Sn5IY-YgQ8WivCNblZr42Q_rUFlNy7m";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
 </script>
+>
 </body>
 </html>
